@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Distant Eye
+Comment=Desktop eye-care monitor with verified 20-20-20 breaks
+Exec=distant_eye
+Icon=distant_eye
+Terminal=false
+Type=Application
+Categories=Utility;GTK;
+StartupNotify=true
