@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../di/injection.dart';
 import '../models/open_app_window.dart';
 import '../services/app_icon_service.dart';
 import '../theme/app_theme.dart';
@@ -21,7 +22,7 @@ class OpenAppsPanel extends StatefulWidget {
 }
 
 class _OpenAppsPanelState extends State<OpenAppsPanel> {
-  final _icons = AppIconService();
+  final _icons = getIt<AppIconService>();
 
   @override
   Widget build(BuildContext context) {

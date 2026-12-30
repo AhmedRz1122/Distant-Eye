@@ -1,7 +1,7 @@
 name: distant_eye
 description: Distant Eye — desktop eye-care monitor for Windows and Linux
 publish_to: "none"
-version: 1.0.0+1
+version: 1.1.0+2
 
 environment:
   sdk: ^3.14.4
@@ -22,6 +22,9 @@ dependencies:
   win32: ^6.4.0
   path_provider: ^2.1.7
   path: ^1.9.1
+  flutter_bloc: ^9.1.4
+  get_it: ^9.3.0
+  equatable: ^3.0.0
 
 dev_dependencies:
   flutter_test:
@@ -48,7 +51,7 @@ msix_config:
   display_name: Distant Eye
   publisher_display_name: Distant Eye
   identity_name: com.distanteye.distanteye
-  msix_version: 1.0.0.0
+  msix_version: 1.1.0.0
   logo_path: assets/icons/app_icon.png
   trim_logo: false
   capabilities: none

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:window_manager/window_manager.dart';
 
 import '../theme/app_theme.dart';
+import 'app_logo.dart';
 
 class WindowDock extends StatefulWidget {
   const WindowDock({super.key});
@@ -68,11 +69,7 @@ class _WindowDockState extends State<WindowDock> {
                 padding: const EdgeInsets.only(left: 14),
                 child: Row(
                   children: [
-                    Image.asset(
-                      'assets/icons/app_icon.png',
-                      width: 18,
-                      height: 18,
-                    ),
+                    const AppLogo(size: 18),
                     const SizedBox(width: 8),
                     const Text(
                       'Distant Eye',

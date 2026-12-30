@@ -1,14 +1,14 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../app_scope.dart';
+import '../bloc/session/session_bloc.dart';
+import '../bloc/session/session_event.dart';
 import '../models/user_profile.dart';
 import '../theme/app_theme.dart';
 import '../widgets/lottie_stage.dart';
 
 class OnboardingScreen extends StatefulWidget {
-  const OnboardingScreen({super.key, required this.onFinished});
-
-  final VoidCallback onFinished;
+  const OnboardingScreen({super.key});
 
   @override
   State<OnboardingScreen> createState() => _OnboardingScreenState();
@@ -109,16 +109,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   ),
                   const SizedBox(height: 20),
                   FilledButton(
-                    onPressed: () async {
-                      final engine = AppScope.of(context).engine;
-                      await engine.updateProfile(
-                        engine.profile.copyWith(
-                          eyewear: _eyewear,
-                          correction: _correction,
-                          onboardingComplete: true,
+                    onPressed: () {
+                      final session = context.read<SessionBloc>();
+                      session.add(
+                        SessionProfileUpdated(
+                          session.state.profile.copyWith(
+                            eyewear: _eyewear,
+                            correction: _correction,
+                            onboardingComplete: true,
+                          ),
                         ),
                       );
-                      widget.onFinished();
                     },
                     child: const Text('Start monitoring'),
                   ),

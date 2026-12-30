@@ -29,6 +29,16 @@ bool FlutterWindow::OnCreate() {
 
   flutter_controller_->engine()->SetNextFrameCallback([&]() {
     this->Show();
+    HWND hwnd = GetHandle();
+    if (hwnd) {
+      RECT rect{};
+      GetClientRect(hwnd, &rect);
+      SendMessage(hwnd, WM_SIZE, SIZE_RESTORED,
+                  MAKELPARAM(rect.right - rect.left, rect.bottom - rect.top));
+    }
+    if (flutter_controller_) {
+      flutter_controller_->ForceRedraw();
+    }
   });
 
   // Flutter can complete the first frame before the "show window" callback is

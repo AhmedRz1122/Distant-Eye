@@ -1,8 +1,15 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../app_scope.dart';
+import '../bloc/open_apps/open_apps_cubit.dart';
+import '../bloc/session/session_bloc.dart';
+import '../bloc/session/session_event.dart';
+import '../bloc/session/session_state.dart';
+import '../di/injection.dart';
 import '../models/session_phase.dart';
+import '../services/desktop_shell.dart';
 import '../theme/app_theme.dart';
+import '../widgets/app_logo.dart';
 import 'break_overlay.dart';
 import 'dashboard_screen.dart';
 import 'settings_screen.dart';
@@ -20,16 +27,21 @@ class _HomeShellState extends State<HomeShell> {
   bool _breakMode = false;
 
   @override
+  void initState() {
+    super.initState();
+    context.read<OpenAppsCubit>().start();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final engine = AppScope.of(context).engine;
-    return ListenableBuilder(
-      listenable: engine,
-      builder: (context, _) {
-        final inBreak = engine.isBreakPhase && engine.phase != SessionPhase.preBreak;
+    return BlocBuilder<SessionBloc, SessionState>(
+      builder: (context, session) {
+        final inBreak =
+            session.isBreakPhase && session.phase != SessionPhase.preBreak;
         if (inBreak != _breakMode) {
           _breakMode = inBreak;
           WidgetsBinding.instance.addPostFrameCallback((_) {
-            final shell = AppScope.of(context).shell;
+            final shell = getIt<DesktopShell>();
             if (inBreak) {
               shell.enterBreakMode();
             } else {
@@ -49,12 +61,7 @@ class _HomeShellState extends State<HomeShell> {
                     labelType: NavigationRailLabelType.all,
                     leading: Padding(
                       padding: const EdgeInsets.only(top: 16, bottom: 24),
-                      child: Image.asset(
-                        'assets/icons/app_icon.png',
-                        width: 42,
-                        height: 42,
-                        filterQuality: FilterQuality.high,
-                      ),
+                      child: AppLogo(size: 42),
                     ),
                     destinations: const [
                       NavigationRailDestination(
@@ -76,25 +83,27 @@ class _HomeShellState extends State<HomeShell> {
                   const VerticalDivider(width: 1, color: AppColors.stroke),
                   Expanded(
                     child: switch (_index) {
-                      0 => DashboardScreen(engine: engine),
-                      1 => StatsScreen(engine: engine),
-                      _ => SettingsScreen(engine: engine),
+                      0 => const DashboardScreen(),
+                      1 => const StatsScreen(),
+                      _ => const SettingsScreen(),
                     },
                   ),
                 ],
               ),
             ),
-            if (engine.reminder != null && !inBreak)
+            if (session.reminder != null && !inBreak)
               Positioned(
                 right: 24,
                 bottom: 24,
                 child: _ReminderBanner(
-                  title: engine.reminder!.title,
-                  body: engine.reminder!.body,
-                  onClose: engine.dismissReminder,
+                  title: session.reminder!.title,
+                  body: session.reminder!.body,
+                  onClose: () => context
+                      .read<SessionBloc>()
+                      .add(const SessionReminderDismissed()),
                 ),
               ),
-            if (inBreak) BreakOverlay(engine: engine),
+            if (inBreak) const BreakOverlay(),
           ],
         );
       },

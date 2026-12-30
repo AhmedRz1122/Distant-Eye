@@ -2,6 +2,8 @@
 
 Distant Eye is a dark-mode Flutter desktop app for Windows and Linux. It monitors active laptop and PC use and enforces eye-care breaks with a required 20-foot distance check.
 
+The app uses BLoC for session, timer, and open-app state, with GetIt for dependency injection. Launch shows a splash screen with the Distant Eye logo, which is plated so it stays visible on both dark and light Windows backgrounds.
+
 ## Safety rules
 
 - Standard users: 20 minutes of work, then a 20-second distance break
@@ -35,10 +37,25 @@ powershell -ExecutionPolicy Bypass -File tool\package_windows.ps1
 
 Output:
 
-- `dist/DistantEye-1.0.0-windows-x64/distant_eye.exe`
-- `dist/DistantEye-1.0.0-windows-x64.zip`
+- `dist/DistantEye-1.1.0-windows-x64/distant_eye.exe`
+- `dist/DistantEye-1.1.0-windows-x64.zip`
 
-The executable uses the Distant Eye launcher icon.
+Packaging removes earlier `DistantEye-*-windows-x64` folders and zip files.
+
+## Install or update on Windows
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tool\install_windows.ps1
+```
+
+The installer:
+
+- stops a running Distant Eye process
+- removes the previous installed copy and older portable packages
+- installs the new build to `%LOCALAPPDATA%\Programs\Distant Eye`
+- recreates the Desktop and Start Menu shortcuts
+
+The app also refreshes those shortcuts on launch. Settings includes **Add to desktop** if the shortcut is removed later.
 
 ## Linux bundle
 

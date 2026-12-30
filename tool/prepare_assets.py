@@ -57,14 +57,15 @@ def make_transparent(image: Image.Image) -> Image.Image:
 
 
 icon_1024 = make_transparent(icon.resize((1024, 1024), Image.Resampling.LANCZOS))
-icon_1024.save(icons / "app_icon.png")
-icon_1024.save(images / "app_icon.png")
-icon_1024.resize((256, 256), Image.Resampling.LANCZOS).save(icons / "tray_icon.png")
-icon_1024.resize((48, 48), Image.Resampling.LANCZOS).save(icons / "tray_icon_48.png")
-
-ico_sizes = [(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)]
-icon_1024.save(ROOT / "windows" / "runner" / "resources" / "app_icon.ico", sizes=ico_sizes)
+icon_1024.save(ROOT / "tool" / "app_icon_art.png")
 
 Image.open(SRC_SPLASH).convert("RGB").save(images / "splash.png", quality=92)
 Image.open(SRC_HORIZON).convert("RGB").save(images / "horizon.png", quality=92)
+
+import sys
+
+sys.path.insert(0, str(ROOT / "tool"))
+from make_visible_logo import main as write_visible_logo
+
+write_visible_logo()
 print("assets prepared")

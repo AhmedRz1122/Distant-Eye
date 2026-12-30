@@ -29,6 +29,9 @@ constexpr const wchar_t kGetPreferredBrightnessRegValue[] = L"AppsUseLightTheme"
 // The number of Win32Window objects that currently exist.
 static int g_active_window_count = 0;
 
+// Navy fill shown before the first Flutter frame.
+static HBRUSH g_background_brush = nullptr;
+
 using EnableNonClientDpiScaling = BOOL __stdcall(HWND hwnd);
 
 // Scale helper to convert logical scaler values to physical using passed in
@@ -97,7 +100,10 @@ const wchar_t* WindowClassRegistrar::GetWindowClass() {
     window_class.hInstance = GetModuleHandle(nullptr);
     window_class.hIcon =
         LoadIcon(window_class.hInstance, MAKEINTRESOURCE(IDI_APP_ICON));
-    window_class.hbrBackground = 0;
+    if (g_background_brush == nullptr) {
+      g_background_brush = CreateSolidBrush(RGB(0x07, 0x0B, 0x16));
+    }
+    window_class.hbrBackground = g_background_brush;
     window_class.lpszMenuName = nullptr;
     window_class.lpfnWndProc = Win32Window::WndProc;
     RegisterClass(&window_class);
@@ -109,6 +115,10 @@ const wchar_t* WindowClassRegistrar::GetWindowClass() {
 void WindowClassRegistrar::UnregisterWindowClass() {
   UnregisterClass(kWindowClassName, nullptr);
   class_registered_ = false;
+  if (g_background_brush != nullptr) {
+    DeleteObject(g_background_brush);
+    g_background_brush = nullptr;
+  }
 }
 
 Win32Window::Win32Window() {

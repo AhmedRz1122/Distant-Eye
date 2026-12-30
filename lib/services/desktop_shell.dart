@@ -37,6 +37,18 @@ class DesktopShell {
     }
 
     await _initTray();
+    presentFrames();
+  }
+
+  /// Windows can keep the first Flutter frames off-screen until a size
+  /// message arrives. A one-pixel resize forces that present so the splash
+  /// and dashboard actually appear.
+  void presentFrames() {
+    final current = window;
+    if (current == null) return;
+    final size = current.size;
+    current.setSize(Size(size.width + 1, size.height).toNative(), false);
+    current.setSize(Size(size.width, size.height).toNative(), false);
   }
 
   Future<void> _initTray() async {
